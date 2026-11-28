@@ -18,15 +18,18 @@ pipeline {
         }
     }
     post {
+        always {
+            echo 'Publishing JUnit test results...'
+            junit allowEmptyResults: true,
+                  testResults: '**/target/surefire-reports/*.xml'
+            echo 'Cleaning Jenkins workspace...'
+            cleanWs()
+        }
         success {
             echo 'Pipeline completed successfully!'
         }
         failure {
             echo 'Pipeline failed! Check the Jenkins console logs.'
-        }
-        always {
-            echo 'Cleaning Jenkins workspace...'
-            cleanWs()
         }
     }
 }
